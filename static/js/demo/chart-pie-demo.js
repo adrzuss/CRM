@@ -18,15 +18,36 @@ var cantidadRubros;
 coloresPie = ['#1150af', '#008060', '#bb1133', '#eb4315ff', '#f6a22d', '#80184eff'];
 coloresPieHover = ['#1870F5','#00EDB2', '#FF1746', '#ec6e4bff', '#fac06eff', '#81345cff']
 
-// Paleta moderna - Tailwind CSS vibrantes equilibrados
+// Paleta moderna - Tailwind CSS vibrantes equilibrados (indices 0-15 conservados)
+// coloresPie2: 50 colores. coloresPieHover2[i] = coloresPie2[i] en HSL con
+// L menos 10 puntos porcentuales (mismo tono y saturacion). Mantener ambos
+// arrays en el mismo orden: indice i = rubro i del grafico.
 coloresPie2 = ['#EF4444', '#F97316', '#F59E0B', '#EAB308',
                '#84CC16', '#22C55E', '#10B981', '#14B8A6',
-               '#06B6D4', '#0EA5E9', '#3B82F6', '#6366F1',
-               '#8B5CF6', '#A855F7', '#D946EF', '#EC4899'];
-coloresPieHover2 = ['#FCA5A5', '#FDBA74', '#FCD34D', '#FDE047',
-                    '#BEF264', '#86EFAC', '#6EE7B7', '#5EEAD4',
-                    '#67E8F9', '#7DD3FC', '#93C5FD', '#A5B4FC',
-                    '#C4B5FD', '#D8B4FE', '#F0ABFC', '#F9A8D4'];
+               '#06B6D4', '#3F5EA9', '#3B82F6', '#6366F1',
+               '#8B5CF6', '#A855F7', '#D946EF', '#EC4899',
+               '#3980C6', '#CC3353', '#2DD23A', '#7A49CA',
+               '#D0A143', '#3DD6D0', '#CF59B1', '#8ED454',
+               '#4E65DA', '#C64B39', '#39C674', '#A22DD2',
+               '#CACA49', '#43A7D0', '#D63D7D', '#67CF59',
+               '#5039C6', '#DA8E4E', '#33CCA6', '#CC33C5',
+               '#99CC33', '#4378D0', '#CC3340', '#41DC62',
+               '#8033CC', '#D4BA54', '#4ECDDA', '#C63991',
+               '#65CC33', '#2D33D2', '#CA6A49', '#54D49A',
+               '#B549CA', '#C3D63D'];
+coloresPieHover2 = ['#EB1515', '#D65B06', '#C57F08', '#B98D06',
+                    '#669E11', '#1A9A49', '#0C8A60', '#0F8A7C',
+                    '#058BA2', '#314984', '#0B63F3', '#3438ED',
+                    '#692CF3', '#8F24F5', '#CF17EB', '#E71A7F',
+                    '#2E669E', '#A32942', '#24A82E', '#6133AD',
+                    '#B3862D', '#27B9B3', '#BE379C', '#74C431',
+                    '#2A45CB', '#9E3C2E', '#2E9E5D', '#8224A8',
+                    '#ADAD33', '#2D8CB3', '#B92764', '#47BE37',
+                    '#402E9E', '#CB742A', '#29A385', '#A3299E',
+                    '#7AA329', '#2D5FB3', '#A32933', '#24C647',
+                    '#6629A3', '#C4A631', '#2ABCCB', '#9E2E74',
+                    '#51A329', '#2429A8', '#AD5233', '#31C481',
+                    '#9933AD', '#A7B927'];
 
 
 window.onload = () => {

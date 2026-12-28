@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block additional_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/plan-vencido.css') }}">
+<style>
+    /* Override para la leyenda larga: .info-card original es position:absolute; bottom:40px */
+    .info-card {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        max-width: min(920px, 92vw);
+        margin: 0 auto 40px;
+    }
+    .renovar-plan-container {
+        padding-bottom: 40px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid p-0 renovar-plan-container">
+    <div class="plan-vencido-container">
+        <i class="fas fa-exclamation-triangle warning-icon"></i>
+
+        <div class="info-card">
+            <h4><i class="fas fa-file-invoice-dollar text-info me-2"></i>Renovación de Plan</h4>
+
+            <div class="leyenda-renovacion mt-4">
+                <p class="fw-bold">Para renovar el plan consulte su deuda al whatsapp +5492645836223 y una vez que le informen la deuda, hacer la transferencia al alias azussino.mp y enviar el comprobante de transferencia al whatsapp. La activación de su cuenta puede demorar 30 minutos a 2hs. desde el momento de acreditación del pago.</p>
+            </div>
+
+            {% if plan_sistema and plan_sistema != 'N/A' %}
+            <div class="datos-plan mt-3">
+                <p><strong>Plan actual:</strong> {{ plan_sistema }}</p>
+                {% if dias_vencimiento is not none %}
+                <p><strong>Días de vencimiento:</strong> {{ dias_vencimiento }}</p>
+                {% endif %}
+                {% if vencimiento %}
+                <p><strong>Fecha de vencimiento:</strong> {{ vencimiento }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="acciones mt-4">
+                <a href="{{ url_for('tableros.plan_vencido') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Volver
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_script %}
+{% endblock %}

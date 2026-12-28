@@ -182,16 +182,30 @@ else:
         session['plan'] = plan_sistema
         session['plan_vencimiento'] = configuracion.vencimiento.strftime('%d/%m/%Y') if configuracion.vencimiento else 'N/A'
         session['dias_vencimiento'] = dias_vencimiento
+        
+        grace_countdown_shown = session.get('grace_countdown_shown', False)
+        print("==========================================")
+        print(f"Dias de vencimiento: {dias_vencimiento} - Grace countdown shown: {grace_countdown_shown} - Tarea usuario: {getTareaUsuario()}")
+        print("==========================================")
+        
         if dias_vencimiento <= -30:
+            session.pop('grace_countdown_shown', None)
             tareaUsuario = 99
             flash("Tu plan ha vencido hace más de 30 días. Por favor, contacta al soporte para renovar tu suscripción.", "danger")
-        else:    
+        elif dias_vencimiento <= 0:
+            if not grace_countdown_shown:
+                tareaUsuario = 99
+                flash(f"Tu plan venció hace {dias_vencimiento * -1} día(s). Estás en período de gracia.", "warning")
+            else:
+                tareaUsuario = getTareaUsuario()
+        else:
+            session.pop('grace_countdown_shown', None)
             tareaUsuario = getTareaUsuario()
+        
         match tareaUsuario:
             case 1:
                 return redirect(url_for('tableros.tablero_inicial'))
             case 2:
-                #return redirect(url_for('tableros.tablero_administrativo'))
                 return redirect(url_for('tableros.tablero_inicial'))
             case 99:
                 return redirect(url_for('tableros.plan_vencido'))

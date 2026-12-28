@@ -1,5 +1,6 @@
 from flask import render_template, request
 from flask import g, jsonify, session
+from configs.services import getOwner
 from datetime import date, timedelta, datetime
 from ventas.services import get_vta_hoy, get_vta_semana, ventas_por_mes, pagos_hoy, get_operaciones_hoy, get_operaciones_semana, get_ultimas_operaciones, get_10_mas_vendidos, \
                             get_op_este_mes, get_op_este_mes_anterior, get_vta_sucursales_data, get_vta_vendedores_data, get_vta_rubros
@@ -200,7 +201,48 @@ def tablero_basico():
 @check_session
 @alertas_mensajes
 def plan_vencido():
-    return render_template('plan-vencido.html')
+    try:
+        configuracion, plan_sistema, dias_vencimiento = getOwner()
+    except Exception as e:
+        print(f"Error al obtener datos del propietario: {e}")
+        configuracion = None
+        plan_sistema = 'N/A'
+        dias_vencimiento = None
+
+    en_gracia = dias_vencimiento is not None and -30 < dias_vencimiento <= 0
+    if en_gracia:
+        session['grace_countdown_shown'] = True
+        session.modified = True
+    return render_template('plan-vencido.html',
+        dias_vencimiento=dias_vencimiento,
+        en_gracia=en_gracia,
+        vencimiento=configuracion.vencimiento if configuracion else None)
+
+
+@bp_tableros.route('/renovar-plan')
+@check_session
+@alertas_mensajes
+def renovar_plan():
+    """Muestra la página de renovación de plan vencido.
+
+    Obtiene los datos del propietario y el plan del sistema mediante getOwner().
+    No modifica la base de datos. No hay integración de pago.
+    """
+    try:
+        configuracion, plan_sistema, dias_vencimiento = getOwner()
+    except Exception as e:
+        print(f"Error al obtener datos del propietario: {e}")
+        configuracion = None
+        plan_sistema = 'N/A'
+        dias_vencimiento = None
+
+    return render_template(
+        'renovar-plan.html',
+        plan_sistema=plan_sistema,
+        dias_vencimiento=dias_vencimiento,
+        vencimiento=configuracion.vencimiento if configuracion else None,
+        configuracion=configuracion
+    )
 
 
 # ─── Dashboard Gerencial — Ruta principal ─────────────────────────────────────

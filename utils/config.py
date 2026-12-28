@@ -36,6 +36,8 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True  # Protege de ataques XSS
     SESSION_COOKIE_SAMESITE = 'Lax'  # Protege de ataques CSRF
     INVOICES_FOLDER = os.getenv('INVOICES_FOLDER')
+    # Sidebar collapse feature flag (default: true)
+    SIDEBAR_COLLAPSE_ENABLED = os.getenv('SIDEBAR_COLLAPSE_ENABLED', 'true').lower() == 'true'
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in current_app.config['ALLOWED_EXTENSIONS']

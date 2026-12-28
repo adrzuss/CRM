@@ -49,7 +49,26 @@
     <!-- Page Wrapper -->
     <div id="wrapper">
 
-        
+        <!-- Sidebar Collapse Feature Flag -->
+        <script nonce="{{ g.nonce }}">
+            window.SIDEBAR_COLLAPSE_ENABLED = {{ config.get('SIDEBAR_COLLAPSE_ENABLED', true) | tojson }};
+        </script>
+
+        <!-- Inline Sidebar State Restoration (runs before sidebar render) -->
+        <script nonce="{{ g.nonce }}">
+            (function() {
+                try {
+                    var stored = localStorage.getItem('sidebar-collapse-state');
+                    if (stored) {
+                        var state = JSON.parse(stored);
+                        window.__SIDEBAR_INITIAL_STATE__ = state;
+                    }
+                } catch (e) {
+                    console.warn('Sidebar state restore failed:', e);
+                }
+            })();
+        </script>
+
         {% include 'partials/_sidebar.html' %}
 
         
@@ -115,6 +134,17 @@
 
     <!-- Bootstrap 5 JS bundle (incluye Popper) desde CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Sidebar Collapse State Manager (ES Module) -->
+    <script type="module">
+        import { SidebarState } from "{{ url_for('static', filename='js/sidebar-state.js') }}";
+        window.SidebarState = SidebarState;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => SidebarState.init());
+        } else {
+            SidebarState.init();
+        }
+    </script>
 
     <!-- SweetAlert2 para alertas elegantes -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

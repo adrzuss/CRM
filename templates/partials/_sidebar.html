@@ -24,11 +24,33 @@
                     <span>Tablero</span></a>
             </li>
 
-            <!-- Nav Item - Dashboard Gerencial -->
+            <!-- Nav Item - Tableros Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ url_for('tableros.dashboard_gerencial') }}">
-                    <i class="fas fa-fw fa-chart-line"></i>
-                    <span>Dashboard Gerencial</span></a>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseTableros"
+                    aria-expanded="true" aria-controls="collapseTableros"
+                    id="trigger-collapseTableros" data-collapse-id="collapseTableros">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Tableros</span>
+                </a>
+                <div id="collapseTableros" class="collapse" aria-labelledby="trigger-collapseTableros">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Tableros:</h6>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tabladero_inicial') }}">Tablero Inicial</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.dashboard_gerencial') }}">Dashboard Gerencial</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tabladero_gerencial') }}">Tablero Gerencial</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tabladero_administrativo') }}">Tablero Administrativo</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tabladero_basico') }}">Tablero Básico</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.plan_vencido') }}">Plan Vencido</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.renovar_plan') }}">Renovar Plan</a>
+                    </div>
+                </div>
             </li>
 
             <!-- Divider -->

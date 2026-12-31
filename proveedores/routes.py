@@ -161,7 +161,8 @@ def nueva_compra():
                                 TipoComprobantes.nombre) \
                                 .join(TipoCompAplica, and_(TipoComprobantes.id == TipoCompAplica.id_tipo_comp,  TipoCompAplica.id_tipo_oper == 2)).all()  
     hoy = date.today()
-    return render_template('nueva_compra.html', hoy=hoy, planesCtas=planesCtas, tiposComp=tiposComp)
+    bancos = BancoService.obtener_todos()
+    return render_template('nueva_compra.html', hoy=hoy, planesCtas=planesCtas, tiposComp=tiposComp, bancos=bancos)
 
 @proveedores_bp.route('/nuevo_gasto', methods=['GET', 'POST'])
 @check_session
@@ -176,7 +177,8 @@ def nuevo_gasto():
         tiposComp = db.session.query(TipoComprobantes.id,
                                 TipoComprobantes.nombre) \
                                 .join(TipoCompAplica, and_(TipoComprobantes.id == TipoCompAplica.id_tipo_comp,  TipoCompAplica.id_tipo_oper == 2)).all()
-        return render_template('nuevo_gasto.html', planesCtas=planesCtas, tiposComp=tiposComp)
+        bancos = BancoService.obtener_todos()
+        return render_template('nuevo_gasto.html', planesCtas=planesCtas, tiposComp=tiposComp, bancos=bancos)
     
 @proveedores_bp.route('/ver_factura_comp/<id>') 
 @check_session

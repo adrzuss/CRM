@@ -29,11 +29,12 @@ class BancoService:
             raise Exception(f"Error al obtener banco: {str(e)}")
 
     @staticmethod
-    def crear(nombre, direccion, telefono, email):
+    def crear(nombre, nroCta, direccion, telefono, email):
         """Crea un nuevo banco"""
         try:
             banco = Banco(
                 nombre=nombre,
+                nro_cta=nroCta,
                 direccion=direccion,
                 telefono=telefono,
                 email=email

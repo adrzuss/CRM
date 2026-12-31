@@ -29,11 +29,19 @@
             
             <!-- Tarjeta de información -->
             <div class="info-card">
-                <h4><i class="fas fa-clock text-warning me-2"></i>Su suscripción ha expirado</h4>
-                <p>Para continuar utilizando todas las funciones del sistema,<br>por favor renueve su plan.</p>
-                <a href="#" class="btn btn-renovar">
-                    <i class="fas fa-sync-alt me-2"></i>Renovar Plan
-                </a>
+                {% if dias_vencimiento is not none and dias_vencimiento >= -30 %}
+                    <h4><i class="fas fa-triangle-exclamation text-warning me-2"></i>Su suscripción ha expirado</h4>
+                    <p>Podrá seguir utilizando el sistema por <strong>{{ 30 - dias_vencimiento | abs }}</strong> días, <br> por favor renueve su plan.</p>
+                    <a href="{{ url_for('tableros.renovar_plan') }}" class="btn btn-renovar">
+                        <i class="fas fa-sync-alt me-2"></i>Renovar Plan
+                    </a>
+                {% else %}
+                    <h4><i class="fas fa-clock text-danger me-2"></i>Su suscripción ha expirado</h4>
+                    <p>Para continuar utilizando todas las funciones del sistema,<br>por favor renueve su plan.</p>
+                    <a href="{{ url_for('tableros.renovar_plan') }}" class="btn btn-renovar">
+                        <i class="fas fa-sync-alt me-2"></i>Renovar Plan
+                    </a>
+                {% endif %}
             </div>
         </div>
     </div>

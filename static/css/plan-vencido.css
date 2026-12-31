@@ -154,3 +154,82 @@
     0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
     50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
 }
+
+/* Contador 5 minutos - Período de gracia */
+.countdown-container {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 193, 7, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    color: #856404;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.countdown-timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.countdown-number {
+    font-family: 'Courier New', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    min-width: 55px;
+    text-align: center;
+    background: white;
+    border-radius: 8px;
+    padding: 5px 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.countdown-separator {
+    font-family: 'Courier New', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #856404;
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.countdown-progress {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.countdown-bar {
+    height: 100%;
+    width: 100%;
+    border-radius: 3px;
+    transition: width 1s linear, background-color 0.3s ease;
+    background: #28a745;
+}
+
+.countdown-bar.bg-warning {
+    background: #ffc107;
+}
+
+.countdown-bar.bg-danger {
+    background: #dc3545;
+    animation: pulse-danger 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse-danger {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}

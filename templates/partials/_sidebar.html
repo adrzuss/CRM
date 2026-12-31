@@ -1,10 +1,10 @@
 <!-- Sidebar -->
-        
+
         <ul class="navbar-nav sidebar sidebar-dark accordion my-gradient" id="accordionSidebar">
-        
+
         <!--
         <ul class="navbar-nav sidebar sidebar-dark accordion bg-color-mediumblue" id="accordionSidebar" >
-        -->        
+        -->
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url_for('index') }}">
@@ -24,11 +24,33 @@
                     <span>Tablero</span></a>
             </li>
 
-            <!-- Nav Item - Dashboard Gerencial -->
+            <!-- Nav Item - Tableros Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ url_for('tableros.dashboard_gerencial') }}">
-                    <i class="fas fa-fw fa-chart-line"></i>
-                    <span>Dashboard Gerencial</span></a>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseTableros"
+                    aria-expanded="true" aria-controls="collapseTableros"
+                    id="trigger-collapseTableros" data-collapse-id="collapseTableros">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Tableros</span>
+                </a>
+                <div id="collapseTableros" class="collapse" aria-labelledby="trigger-collapseTableros">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Tableros:</h6>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tablero_inicial') }}">Tablero Inicial</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.dashboard_gerencial') }}">Dashboard Gerencial</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tablero_gerencial') }}">Tablero Gerencial</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tablero_administrativo') }}">Tablero Administrativo</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.tablero_basico') }}">Tablero Básico</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.plan_vencido') }}">Plan Vencido</a>
+                        <a class="collapse-item"
+                           href="{{ url_for('tableros.renovar_plan') }}">Renovar Plan</a>
+                    </div>
+                </div>
             </li>
 
             <!-- Divider -->
@@ -38,21 +60,22 @@
             <div class="sidebar-heading">
                 Clientes
             </div>
+
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseClientes"
-                    aria-expanded="true" aria-controls="collapseClientes">
+                    aria-expanded="true" aria-controls="collapseClientes"
+                    id="trigger-collapseClientes" data-collapse-id="collapseClientes">
                     <i class="fas fa-fw fa-person"></i>
                     <span>Clientes</span>
                 </a>
-                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
-                    data-parent="#accordionSidebar">
+                <div id="collapseClientes" class="collapse" aria-labelledby="trigger-collapseClientes">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Opciones de clientes:</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('ABM de clientes') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('ABM de clientes') else 'menu-disabled' }}"
                            {% if tiene_permiso('ABM de clientes') %}href="{{ url_for('clientes.clientes', id=0) }}"{% endif %}
                            title="{{ '' if tiene_permiso('ABM de clientes') else 'Sin permiso para acceder' }}">ABM de clientes</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('ABC de clientes') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('ABC de clientes') else 'menu-disabled' }}"
                            {% if tiene_permiso('ABC de clientes') %}href="{{ url_for('clientes.abc_clientes') }}"{% endif %}
                            title="{{ '' if tiene_permiso('ABC de clientes') else 'Sin permiso para acceder' }}">ABC de clientes</a>
                     </div>
@@ -61,19 +84,19 @@
 
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCtaCteCli"
-                    aria-expanded="true" aria-controls="collapseCtaCteCli">
+                    aria-expanded="true" aria-controls="collapseCtaCteCli"
+                    id="trigger-collapseCtaCteCli" data-collapse-id="collapseCtaCteCli">
                     <i class="fas fa-fw fa-file-invoice-dollar"></i>
                     <span>Cta. Cte.</span>
                 </a>
-                <div id="collapseCtaCteCli" class="collapse" aria-labelledby="headingClientes"
-                    data-parent="#accordionSidebar">
+                <div id="collapseCtaCteCli" class="collapse" aria-labelledby="trigger-collapseCtaCteCli">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Opciones de cta. cte.:</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Saldos Cta. cte.') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Saldos Cta. cte.') else 'menu-disabled' }}"
                            {% if tiene_permiso('Saldos Cta. cte.') %}href="{{ url_for('ctactecli.saldosctactecli') }}"{% endif %}>Saldos Cta. cte.</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Movimientos Cta. cte.') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Movimientos Cta. cte.') else 'menu-disabled' }}"
                            {% if tiene_permiso('Movimientos Cta. cte.') %}href="{{ url_for('ctactecli.movsctactecli') }}"{% endif %}>Movimientos Cta. cte.</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Cta. cte. vencidas') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Cta. cte. vencidas') else 'menu-disabled' }}"
                            {% if tiene_permiso('Cta. cte. vencidas') %}href="{{ url_for('ctactecli.lst_cc_cli_vencidas') }}"{% endif %}>Cta. cte. vencidas</a>
                     </div>
                 </div>
@@ -83,23 +106,24 @@
             <div class="sidebar-heading">
                 Ventas
             </div>
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseVentas"
-                    aria-expanded="true" aria-controls="collapseVentas">
+                    aria-expanded="true" aria-controls="collapseVentas"
+                    id="trigger-collapseVentas" data-collapse-id="collapseVentas">
                     <i class="fas fa-fw fa-cash-register"></i>
                     <span>Ventas</span>
                 </a>
-                <div id="collapseVentas" class="collapse" aria-labelledby="headingVentas"
-                    data-parent="#accordionSidebar">
+                <div id="collapseVentas" class="collapse" aria-labelledby="trigger-collapseVentas">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Ventas de artículos:</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nueva venta') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nueva venta') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nueva venta') %}href="{{ url_for('ventas.nueva_venta') }}"{% endif %}>Nueva venta</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nueva nota crédito') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nueva nota crédito') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nueva nota crédito') %}href="{{ url_for('ventas.nueva_nota_credito') }}"{% endif %}>Nueva nota crédito</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo remito') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo remito') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nuevo remito') %}href="{{ url_for('ventas.nuevo_remito') }}"{% endif %}>Nuevo remito</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo presupuesto') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo presupuesto') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nuevo presupuesto') %}href="{{ url_for('ventas.nuevo_presupuesto') }}"{% endif %}>Nuevo presupuesto</a>
                     </div>
                 </div>
@@ -107,255 +131,262 @@
 
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseVentasListados"
-                    aria-expanded="true" aria-controls="collapseVentasListados">
+                    aria-expanded="true" aria-controls="collapseVentasListados"
+                    id="trigger-collapseVentasListados" data-collapse-id="collapseVentasListados">
                     <i class="fas fa-fw fa-cash-register"></i>
                     <span>Listados</span>
                 </a>
-                <div id="collapseVentasListados" class="collapse" aria-labelledby="headingVentas"
-                    data-parent="#accordionSidebar">
+                <div id="collapseVentasListados" class="collapse" aria-labelledby="trigger-collapseVentasListados">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Listados varios:</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de ventas') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de ventas') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de ventas') %}href="{{ url_for('ventas.ventas') }}"{% endif %}>Listado de ventas</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Artículos vendidos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Artículos vendidos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Artículos vendidos') %}href="{{ url_for('ventas.ventasArticulos') }}"{% endif %}>Artículos vendidos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Ventas a clientes') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Ventas a clientes') else 'menu-disabled' }}"
                            {% if tiene_permiso('Ventas a clientes') %}href="{{ url_for('ventas.ventasClientes') }}"{% endif %}>Ventas a clientes</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Ventas por vendedor') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Ventas por vendedor') else 'menu-disabled' }}"
                            {% if tiene_permiso('Ventas por vendedor') %}href="{{ url_for('ventas.ventasVendedores') }}"{% endif %}>Ventas por vendedor</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Ventas por tipo de pago') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Ventas por tipo de pago') else 'menu-disabled' }}"
                            {% if tiene_permiso('Ventas por tipo de pago') %}href="{{ url_for('ventas.ventasTipoPago') }}"{% endif %}>Ventas por tipo de pago</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de remitos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de remitos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de remitos') %}href="{{ url_for('ventas.remitos_vta') }}"{% endif %}>Listado de remitos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de presupuestos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de presupuestos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de presupuestos') %}href="{{ url_for('ventas.presupuestos') }}"{% endif %}>Listado de presupuestos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('IVA Ventas') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('IVA Ventas') else 'menu-disabled' }}"
                            {% if tiene_permiso('IVA Ventas') %}href="{{ url_for('ventas.ivaVentas') }}"{% endif %}>IVA Ventas</a>
                     </div>
                 </div>
             </li>
 
-                        
+
             <!-- Heading -->
             <div class="sidebar-heading">
                 Artículos
             </div>
-            <!-- Nav Item - Utilities Collapse Menu -->
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseArticulos"
-                    aria-expanded="true" aria-controls="collapseArticulos">
+                    aria-expanded="true" aria-controls="collapseArticulos"
+                    id="trigger-collapseArticulos" data-collapse-id="collapseArticulos">
                     <i class="fas fa-fw fa-boxes-stacked"></i>
                     <span>Artículos</span>
                 </a>
-                <div id="collapseArticulos" class="collapse" aria-labelledby="headingIngresos"
-                    data-parent="#accordionSidebar">
+                <div id="collapseArticulos" class="collapse" aria-labelledby="trigger-collapseArticulos">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Artículos</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Alta de artículos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Alta de artículos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Alta de artículos') %}href="{{ url_for('articulos.update_articulo', id=0) }}"{% endif %}>Alta de artículos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de artículos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de artículos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de artículos') %}href="{{ url_for('articulos.articulos') }}"{% endif %}>Listado de artículos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Rubros y Marcas') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Rubros y Marcas') else 'menu-disabled' }}"
                            {% if tiene_permiso('Rubros y Marcas') %}href="{{ url_for('articulos.rubros_marcas') }}"{% endif %}>Rubros y Marcas</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Ingreso de balance') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Ingreso de balance') else 'menu-disabled' }}"
                            {% if tiene_permiso('Ingreso de balance') %}href="{{ url_for('articulos.ing_balance') }}"{% endif %}>Ingreso de balance</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Remito a sucursales') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Remito a sucursales') else 'menu-disabled' }}"
                            {% if tiene_permiso('Remito a sucursales') %}href="{{ url_for('articulos.remitos_sucursales') }}"{% endif %}>Remito a sucursales</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Cambios de precio') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Cambios de precio') else 'menu-disabled' }}"
                            {% if tiene_permiso('Cambios de precio') %}href="{{ url_for('articulos.cambio_precio') }}"{% endif %}>Cambios de precio</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nueva oferta') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nueva oferta') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nueva oferta') %}href="{{ url_for('ofertas.nueva_oferta') }}"{% endif %}>Nueva oferta</a>
                     </div>
                 </div>
+
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseArticulosListados"
-                    aria-expanded="true" aria-controls="collapseArticulosListados">
+                    aria-expanded="true" aria-controls="collapseArticulosListados"
+                    id="trigger-collapseArticulosListados" data-collapse-id="collapseArticulosListados">
                     <i class="fas fa-fw fa-rectangle-list"></i>
                     <span>Listados</span>
                 </a>
-                <div id="collapseArticulosListados" class="collapse" aria-labelledby="headingIngresos"
-                    data-parent="#accordionSidebar">
+                <div id="collapseArticulosListados" class="collapse" aria-labelledby="trigger-collapseArticulosListados">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Listado de artículos</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Stock') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Stock') else 'menu-disabled' }}"
                            {% if tiene_permiso('Stock') %}href="{{ url_for('articulos.stock_art') }}"{% endif %}>Stock</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Faltantes') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Faltantes') else 'menu-disabled' }}"
                            {% if tiene_permiso('Faltantes') %}href="{{ url_for('articulos.stock_art_faltantes') }}"{% endif %}>Faltantes</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Stock de sucursales') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Stock de sucursales') else 'menu-disabled' }}"
                            {% if tiene_permiso('Stock de sucursales') %}href="{{ url_for('articulos.stock_sucursales') }}"{% endif %}>Stock de sucursales</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Precios') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Precios') else 'menu-disabled' }}"
                            {% if tiene_permiso('Precios') %}href="{{ url_for('articulos.lst_precios') }}"{% endif %}>Precios</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Compuestos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Compuestos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Compuestos') %}href="{{ url_for('articulos.lst_compuestos') }}"{% endif %}>Compuestos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Remitos entre sucursales') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Remitos entre sucursales') else 'menu-disabled' }}"
                            {% if tiene_permiso('Remitos entre sucursales') %}href="{{ url_for('articulos.listado_remitos_sucursales') }}"{% endif %}>Remitos entre sucursales</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Ofertas') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Ofertas') else 'menu-disabled' }}"
                            {% if tiene_permiso('Ofertas') %}href="{{ url_for('ofertas.ofertas') }}"{% endif %}>Ofertas</a>
                     </div>
                 </div>
             </li>
+
             <!-- Bancos -->
             <div class="sidebar-heading">
                 Bancos
             </div>
-            <!-- Nav Item - Utilities Collapse Menu -->
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseBancos"
-                    aria-expanded="true" aria-controls="collapseBancos">
+                    aria-expanded="true" aria-controls="collapseBancos"
+                    id="trigger-collapseBancos" data-collapse-id="collapseBancos">
                     <i class="fas fa-folid fa-building-columns"></i>
                     <span>Bancos</span>
                 </a>
-                <div id="collapseBancos" class="collapse" aria-labelledby="headingBancos"
-                    data-parent="#accordionSidebar">
+                <div id="collapseBancos" class="collapse" aria-labelledby="trigger-collapseBancos">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Bancos</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('ABM Bancos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('ABM Bancos') else 'menu-disabled' }}"
                            {% if tiene_permiso('ABM Bancos') %}href="{{ url_for('bancos.bancos') }}"{% endif %}>ABM Bancos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado movimientos bancos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado movimientos bancos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado movimientos bancos') %}href="{{ url_for('bancos.listado_movs_bancos') }}"{% endif %}>Listado movimientos</a>
                     </div>
-                    
+
                 </div>
-            </li>     
-            
+            </li>
+
             <!-- Divider -->
             <!-- Entidades Credito -->
             <div class="sidebar-heading">
                 Créditos
             </div>
-            <!-- Nav Item - Utilities Collapse Menu -->
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseEntCredito"
-                    aria-expanded="true" aria-controls="collapseEntCredito">
+                    aria-expanded="true" aria-controls="collapseEntCredito"
+                    id="trigger-collapseEntCredito" data-collapse-id="collapseEntCredito">
                     <i class="fas fa-folid fa-credit-card"></i>
                     <span>Tarjetas</span>
                 </a>
-                <div id="collapseEntCredito" class="collapse" aria-labelledby="headingEntCredito"
-                    data-parent="#accordionSidebar">
+                <div id="collapseEntCredito" class="collapse" aria-labelledby="trigger-collapseEntCredito">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Entidades</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('ABM Entidades') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('ABM Entidades') else 'menu-disabled' }}"
                            {% if tiene_permiso('ABM Entidades') %}href="{{ url_for('entidades.entidades') }}"{% endif %}>ABM Entidades</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado movimientos entidades') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado movimientos entidades') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado movimientos entidades') %}href="{{ url_for('entidades.listado_movimientos') }}"{% endif %}>Listado movimientos</a>
                     </div>
-                    
+
                 </div>
-            </li>     
+            </li>
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCreditoPropio"
-                    aria-expanded="true" aria-controls="collapseCreditoPropio">
+                    aria-expanded="true" aria-controls="collapseCreditoPropio"
+                    id="trigger-collapseCreditoPropio" data-collapse-id="collapseCreditoPropio">
                     <i class="fas fa-folid fa-money-check-dollar"></i>
                     <span>Crédito propio</span>
                 </a>
-                <div id="collapseCreditoPropio" class="collapse" aria-labelledby="headingCreditoPropio"
-                    data-parent="#accordionSidebar">
+                <div id="collapseCreditoPropio" class="collapse" aria-labelledby="trigger-collapseCreditoPropio">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Entidades</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Simulador') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Simulador') else 'menu-disabled' }}"
                            {% if tiene_permiso('Simulador') %}href="{{ url_for('creditos.simulador_cred') }}"{% endif %}>Simulador</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Otorgamiento') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Otorgamiento') else 'menu-disabled' }}"
                            {% if tiene_permiso('Otorgamiento') %}href="{{ url_for('creditos.otorgamiento') }}"{% endif %}>Otorgamiento</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de créditos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de créditos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de créditos') %}href="{{ url_for('creditos.lst_creditos') }}"{% endif %}>Listado de créditos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nuevos/Pendientes') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nuevos/Pendientes') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nuevos/Pendientes') %}href="{{ url_for('creditos.lst_nuevos') }}"{% endif %}>Nuevos/Pendientes</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Cobrar cuota de crédito') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Cobrar cuota de crédito') else 'menu-disabled' }}"
                            {% if tiene_permiso('Cobrar cuota de crédito') %}href="{{ url_for('creditos.seleccionar_cuota') }}"{% endif %}>Cobrar cuota de crédito</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Vencimientos de cuotas') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Vencimientos de cuotas') else 'menu-disabled' }}"
                            {% if tiene_permiso('Vencimientos de cuotas') %}href="{{ url_for('creditos.vencimientos_cuotas') }}"{% endif %}>Vencimientos de cuotas</a>
                     </div>
-                    
+
                 </div>
-            </li>     
+            </li>
+
             <!-- Divider -->
             <!-- Heading -->
             <div class="sidebar-heading">
                 Proveedores
             </div>
-            <!-- Nav Item - Utilities Collapse Menu -->
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseProveedores"
-                    aria-expanded="true" aria-controls="collapseProveedores">
+                    aria-expanded="true" aria-controls="collapseProveedores"
+                    id="trigger-collapseProveedores" data-collapse-id="collapseProveedores">
                     <i class="fas fa-folid fa-people-group"></i>
                     <span>Proveedores</span>
                 </a>
-                <div id="collapseProveedores" class="collapse" aria-labelledby="headingProveedores"
-                    data-parent="#accordionSidebar">
+                <div id="collapseProveedores" class="collapse" aria-labelledby="trigger-collapseProveedores">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Proveedores</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('ABM Proveedores') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('ABM Proveedores') else 'menu-disabled' }}"
                            {% if tiene_permiso('ABM Proveedores') %}href="{{ url_for('proveedores.proveedores', id=0) }}"{% endif %}>ABM Proveedores</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Cta. cte. de proveedores') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Cta. cte. de proveedores') else 'menu-disabled' }}"
                            {% if tiene_permiso('Cta. cte. de proveedores') %}href="{{ url_for('ctacteprov.saldosprov') }}"{% endif %}>Cta. cte. de proveedores</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Orden de pago') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Orden de pago') else 'menu-disabled' }}"
                            {% if tiene_permiso('Orden de pago') %}href="{{ url_for('proveedores.nueva_op') }}"{% endif %}>Orden de pago</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de orden de pago') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de orden de pago') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de orden de pago') %}href="{{ url_for('proveedores.ordenes_pago') }}"{% endif %}>Listado de orden de pago</a>
                     </div>
-                    
+
                 </div>
-            </li>    
+            </li>
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCompras"
-                    aria-expanded="true" aria-controls="collapseCompras">
+                    aria-expanded="true" aria-controls="collapseCompras"
+                    id="trigger-collapseCompras" data-collapse-id="collapseCompras">
                     <i class="fas fa-regular fa-truck-ramp-box"></i>
                     <span>Compras</span>
                 </a>
-                <div id="collapseCompras" class="collapse" aria-labelledby="headingCompras"
-                    data-parent="#accordionSidebar">
+                <div id="collapseCompras" class="collapse" aria-labelledby="trigger-collapseCompras">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Compras</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de compras') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de compras') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de compras') %}href="{{ url_for('proveedores.compras') }}"{% endif %}>Listado de compras</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nueva compra') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nueva compra') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nueva compra') %}href="{{ url_for('proveedores.nueva_compra') }}"{% endif %}>Nueva compra</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de remitos compra') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de remitos compra') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de remitos compra') %}href="{{ url_for('proveedores.remitosComp') }}"{% endif %}>Listado de remitos</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo remito compra') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo remito compra') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nuevo remito compra') %}href="{{ url_for('proveedores.nuevo_remitoComp') }}"{% endif %}>Nuevo remito</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('IVA Compras') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('IVA Compras') else 'menu-disabled' }}"
                            {% if tiene_permiso('IVA Compras') %}href="{{ url_for('proveedores.ivaCompras') }}"{% endif %}>IVA Compras</a>
                     </div>
-                    
+
                 </div>
             </li>
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseGastos"
-                    aria-expanded="true" aria-controls="collapseGastos">
+                    aria-expanded="true" aria-controls="collapseGastos"
+                    id="trigger-collapseGastos" data-collapse-id="collapseGastos">
                     <i class="fas fa-regular fa-comment-dollar"></i>
                     <span>Gastos</span>
                 </a>
-                <div id="collapseGastos" class="collapse" aria-labelledby="headingGastos"
-                    data-parent="#accordionSidebar">
+                <div id="collapseGastos" class="collapse" aria-labelledby="trigger-collapseGastos">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Gastos</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo gasto') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Nuevo gasto') else 'menu-disabled' }}"
                            {% if tiene_permiso('Nuevo gasto') %}href="{{ url_for('proveedores.nuevo_gasto') }}"{% endif %}>Nuevo gasto</a>
                     </div>
-                    
+
                 </div>
             </li>
+
             <div class="sidebar-heading">
                 Fondos
             </div>
 
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCaja"
-                    aria-expanded="true" aria-controls="collapseCaja">
+                    aria-expanded="true" aria-controls="collapseCaja"
+                    id="trigger-collapseCaja" data-collapse-id="collapseCaja">
                     <i class="fas fa-solid fa-coins"></i>
                     <span>Caja</span>
                 </a>
-                <div id="collapseCaja" class="collapse" aria-labelledby="headingCaja"
-                    data-parent="#accordionSidebar">
+                <div id="collapseCaja" class="collapse" aria-labelledby="trigger-collapseCaja">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Caja:</h6>
-                        <a class="collapse-item {{ '' if tiene_permiso('Ver caja') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Ver caja') else 'menu-disabled' }}"
                            {% if tiene_permiso('Ver caja') %}href="{{ url_for('fondos.caja') }}"{% endif %}>Ver caja</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Rendición de caja') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Rendición de caja') else 'menu-disabled' }}"
                            {% if tiene_permiso('Rendición de caja') %}href="{{ url_for('fondos.rendicionCaja', idRendicion=0) }}"{% endif %}>Rendición de caja</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Listado de rendiciones') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Listado de rendiciones') else 'menu-disabled' }}"
                            {% if tiene_permiso('Listado de rendiciones') %}href="{{ url_for('fondos.lst_rendiciones') }}"{% endif %}>Listado de rendiciones</a>
-                        <a class="collapse-item {{ '' if tiene_permiso('Flujo de fondos') else 'menu-disabled' }}" 
+                        <a class="collapse-item {{ '' if tiene_permiso('Flujo de fondos') else 'menu-disabled' }}"
                            {% if tiene_permiso('Flujo de fondos') %}href="{{ url_for('fondos.flujo_fondos') }}"{% endif %}>Flujo de fondos</a>
                     </div>
                 </div>
@@ -368,6 +399,7 @@
             <div class="sidebar-heading">
                 Comisiones
             </div>
+
             <!-- Nav Item - Comisiones -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ url_for('comisiones.dashboard') }}">
@@ -375,22 +407,29 @@
                     <span>Comisiones</span>
                 </a>
             </li>
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseComisiones"
-                    aria-expanded="true" aria-controls="collapseComisiones">
+                    aria-expanded="true" aria-controls="collapseComisiones"
+                    id="trigger-collapseComisiones" data-collapse-id="collapseComisiones">
                     <i class="fas fa-fw fa-file-invoice"></i>
                     <span>Gestión</span>
                 </a>
-                <div id="collapseComisiones" class="collapse" aria-labelledby="headingComisiones"
-                    data-parent="#accordionSidebar">
+                <div id="collapseComisiones" class="collapse" aria-labelledby="trigger-collapseComisiones">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Comisiones:</h6>
-                        <a class="collapse-item" href="{{ url_for('comisiones.dashboard') }}">Dashboard</a>
-                        <a class="collapse-item" href="{{ url_for('comisiones.listar_planes') }}">Planes</a>
-                        <a class="collapse-item" href="{{ url_for('comisiones.listar_asignaciones') }}">Asignaciones</a>
-                        <a class="collapse-item" href="{{ url_for('comisiones.calcular_form') }}">Calcular</a>
-                        <a class="collapse-item" href="{{ url_for('comisiones.listar_liquidaciones') }}">Liquidaciones</a>
-                        <a class="collapse-item" href="{{ url_for('comisiones.reportes') }}">Reportes</a>
+                        <a class="collapse-item {{ '' if tiene_permiso('Comisiones Dashboard') else 'menu-disabled' }}"
+                           {% if tiene_permiso('Comisiones Dashboard') %}href="{{ url_for('comisiones.dashboard') }}"{% endif %}>Dashboard</a>
+                        <a class="collapse-item {{ '' if tiene_permiso('Comisiones Planes') else 'menu-disabled' }}"
+                           {% if tiene_permiso('Comisiones Planes') %}href="{{ url_for('comisiones.listar_planes') }}"{% endif %}>Planes</a>
+                        <a class="collapse-item {{ '' if tiene_permiso('Comisiones Asignaciones') else 'menu-disabled' }}"
+                           {% if tiene_permiso('Comisiones Asignaciones') %}href="{{ url_for('comisiones.listar_asignaciones') }}"{% endif %}>Asignaciones</a>
+                        <a class="collapse-item {{ '' if tiene_permiso('Comisiones Calcular') else 'menu-disabled' }}"
+                           {% if tiene_permiso('Comisiones Calcular') %}href="{{ url_for('comisiones.calcular_form') }}"{% endif %}>Calcular</a>
+                        <a class="collapse-item {{ '' if tiene_permiso('Comisiones Liquidaciones') else 'menu-disabled' }}"
+                           {% if tiene_permiso('Comisiones Liquidaciones') %}href="{{ url_for('comisiones.listar_liquidaciones') }}"{% endif %}>Liquidaciones</a>
+                        <a class="collapse-item {{ '' if tiene_permiso('Comisiones Reportes') else 'menu-disabled' }}"
+                           {% if tiene_permiso('Comisiones Reportes') %}href="{{ url_for('comisiones.reportes') }}"{% endif %}>Reportes</a>
                     </div>
                 </div>
             </li>
@@ -404,7 +443,7 @@
             </div>
 
             <!-- Sidebar Message -->
-            <div class="sidebar-card d-none d-lg-flex">         
+            <div class="sidebar-card d-none d-lg-flex">
                 <img class="sidebar-card-illustration mb-2" src="{{ url_for('static', filename='img/softtechweb.png')}}" alt="...">
                 <p class="text-center mb-2"><strong>Desarrollador por</strong> SoftTech Web</p>
                 <a class="btn btn-primario btn-sm" href="https://softtech-system.com" target="_blank">Visite nuestra página</a>

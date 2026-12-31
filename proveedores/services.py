@@ -28,6 +28,26 @@ def procesar_nueva_compra(form, id_sucursal):
         
         efectivo = convertir_decimal(request.form['efectivo'])
         ctacte = convertir_decimal(request.form['ctacte'])
+        
+        # Extraer valores (cheques, pagarés, etc.) del formulario
+        valores = []
+        for key, value in form.items():
+            if key.startswith('valores') and key.endswith('[tipo]'):
+                index = key.split('[')[1].split(']')[0]
+                tipo = form[f'valores[{index}][tipo]']
+                numero = form[f'valores[{index}][numero]']
+                idBanco = form[f'valores[{index}][banco]']
+                fecha_emision = form[f'valores[{index}][fecha_emision]']
+                fecha_vto = form[f'valores[{index}][fecha_vto]']
+                importe = Decimal(form[f'valores[{index}][importe]'])
+                valores.append({
+                    'tipo': tipo,
+                    'numero': numero,
+                    'idbanco': idBanco,
+                    'fecha_emision': fecha_emision,
+                    'fecha_vto': fecha_vto,
+                    'importe': importe
+                })
         periodoFormateado = datetime.strptime(periodo, "%Y-%m").replace(day=1)
         # Crear la factura
         nueva_factura = FacturaC(
@@ -60,7 +80,7 @@ def procesar_nueva_compra(form, id_sucursal):
         print(f"Procesando pagos para factura de compra {idfactura}")
         print(f"Efectivo: {efectivo}, CtaCte: {ctacte}")
         print("===============================================")
-        procesar_pagos(idfactura, idproveedor, fecha, efectivo, ctacte)
+        procesar_pagos(idfactura, idproveedor, fecha, efectivo, ctacte, valores)
         procesar_remitos(idfactura, form)
         db.session.commit()
     except SQLAlchemyError as e:
@@ -123,13 +143,33 @@ def procesar_items(form, idfactura, id_sucursal, idproveedor, actualizoCostos=Fa
     except SQLAlchemyError as e:
         raise Exception(f"Error procesando items: {e}")
     
-def procesar_pagos(idfactura, idproveedor, fecha, efectivo, ctacte):
+def procesar_pagos(idfactura, idproveedor, fecha, efectivo, ctacte, valores=None):
     try:
         if efectivo > 0:
             db.session.add(PagosFC(idfactura=idfactura, idpago=1, tipo=1, total=Decimal(efectivo)))
         if ctacte > 0:
             db.session.add(PagosFC(idfactura=idfactura, idpago=3, tipo=3, total=Decimal(ctacte)))
             db.session.add(CtaCteProv(idproveedor=idproveedor, idfactura=idfactura, fecha=fecha, debe=Decimal(0), haber=Decimal(ctacte)))
+        if valores:
+            hoy = date.today()
+            totalValores = Decimal(0)
+            for valor in valores:
+                idbanco = valor['idbanco']
+                numero = valor['numero']
+                importe = Decimal(valor['importe'])
+                fecha_emision = datetime.strptime(valor['fecha_emision'], "%Y-%m-%d").date() if valor.get('fecha_emision') else hoy
+                fecha_vencimiento = datetime.strptime(valor['fecha_vto'], "%Y-%m-%d").date() if valor.get('fecha_vto') else hoy
+                totalValores += importe
+                bancoPropio = BancoPropioService.crear(
+                    fecha_emision=fecha_emision,
+                    fecha_vencimiento=fecha_vencimiento,
+                    tipo_movimiento=1,
+                    nro_movimiento=numero,
+                    monto=importe,
+                    id_banco=idbanco
+                )
+                BancoPropioProveedorService.insertar_desde_op(idproveedor, bancoPropio.id)
+            db.session.add(PagosFC(idfactura=idfactura, idpago=6, tipo=6, total=totalValores))
     except SQLAlchemyError as e:
         raise Exception(f"Error procesando pagos: {e}")
 
@@ -163,6 +203,26 @@ def procesar_nuevo_gasto(form, idsucursal):
         gasto = convertir_decimal(form['total'])
         efectivo = convertir_decimal(form['efectivo'])
         ctacte = convertir_decimal(form['ctacte'])
+        
+        # Extraer valores (cheques, pagarés, etc.) del formulario
+        valores = []
+        for key, value in form.items():
+            if key.startswith('valores') and key.endswith('[tipo]'):
+                index = key.split('[')[1].split(']')[0]
+                tipo = form[f'valores[{index}][tipo]']
+                numero = form[f'valores[{index}][numero]']
+                idBanco = form[f'valores[{index}][banco]']
+                fecha_emision = form[f'valores[{index}][fecha_emision]']
+                fecha_vto = form[f'valores[{index}][fecha_vto]']
+                importe = Decimal(form[f'valores[{index}][importe]'])
+                valores.append({
+                    'tipo': tipo,
+                    'numero': numero,
+                    'idbanco': idBanco,
+                    'fecha_emision': fecha_emision,
+                    'fecha_vto': fecha_vto,
+                    'importe': importe
+                })
         # Crear la factura
         nueva_gasto = FacturaC(idproveedor=idproveedor, 
                                fecha=fecha,
@@ -183,7 +243,7 @@ def procesar_nuevo_gasto(form, idsucursal):
         print(f"Procesando pagos para factura de compra {idfactura}")
         print(f"Efectivo: {efectivo}, CtaCte: {ctacte}")
         print("===============================================")
-        procesar_pagos(idfactura, idproveedor, fecha, efectivo, ctacte)
+        procesar_pagos(idfactura, idproveedor, fecha, efectivo, ctacte, valores)
         procesar_remitos(idfactura, form)
         db.session.commit()
     except SQLAlchemyError as e:
